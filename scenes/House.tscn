@@ -1,0 +1,131 @@
+[gd_scene load_steps=14 format=3 uid="uid://b02k4gkmkxyc2"]
+
+[ext_resource type="PackedScene" uid="uid://beovl5ii3lpwm" path="res://scenes/door.tscn" id="3_r2usd"]
+[ext_resource type="PackedScene" uid="uid://du82lduwefmhr" path="res://scenes/Player.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://bt7f5k7nxydj0" path="res://menu.tscn" id="12_jilip"]
+
+[sub_resource type="LightmapGIData" id="15"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8twys"]
+viewport_path = NodePath("CSGBox3D2/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r2usd"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_8twys")
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8twys"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r2usd"]
+size = Vector3(33, 1, 33)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8twys"]
+size = Vector3(20, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ispqn"]
+size = Vector3(10, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r2usd"]
+size = Vector3(10, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8twys"]
+size = Vector3(1, 10, 30)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ispqn"]
+size = Vector3(1, 10, 30)
+
+[node name="House" type="Node3D"]
+
+[node name="BakedLightmap" type="LightmapGI" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.61997, 0)
+light_data = SubResource("15")
+
+[node name="Player" parent="." instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00406754, 1.26741, 0.0384326)
+
+[node name="Menu" parent="." instance=ExtResource("12_jilip")]
+
+[node name="ButtonRequirement" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Press 'F' to toggle flashlight
+Press 'E' to interact (door)
+Press 'ESC' to open menu"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6.8408)
+size = Vector3(11, 5, 0.001)
+material = SubResource("StandardMaterial3D_r2usd")
+
+[node name="SubViewport" type="SubViewport" parent="CSGBox3D"]
+size = Vector2i(1152, 648)
+
+[node name="Camera3D" type="Camera3D" parent="CSGBox3D/SubViewport"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 2, -6.8408)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_8twys")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.999, 0)
+shape = SubResource("BoxShape3D_r2usd")
+debug_color = Color(0, 0.572549, 0.827451, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D"]
+transform = Transform3D(33.4749, 0, 0, 0, 1.75913, 0, 0, 0, 40.0275, -0.84166, 0, 0)
+mesh = SubResource("BoxMesh_8twys")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.368927, 1, -8.64954)
+shape = SubResource("BoxShape3D_ispqn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D2"]
+transform = Transform3D(40.0357, 0, 0, 0, 7.9922, 0, 0, 0, 3.5673, 0, 0, 0)
+mesh = SubResource("BoxMesh_r2usd")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.368927, 1, 15.9711)
+shape = SubResource("BoxShape3D_ispqn")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D3"]
+transform = Transform3D(40.0357, 0, 0, 0, 7.9922, 0, 0, 0, 3.5673, 0, 0, -0.177685)
+mesh = SubResource("BoxMesh_r2usd")
+skeleton = NodePath("../../CollisionShape3D2")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -15.0641, 1.00001, 3.06334)
+shape = SubResource("BoxShape3D_ispqn")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D5"]
+transform = Transform3D(40.0357, 0, 0, 0, 7.9922, 0, 0, 0, 3.5673, 0.390373, 0, 0.0796604)
+mesh = SubResource("BoxMesh_r2usd")
+skeleton = NodePath("../../CollisionShape3D2")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.28, 0, 0)
+shape = SubResource("BoxShape3D_8twys")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D4"]
+mesh = SubResource("BoxMesh_ispqn")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.23185, 0)
+shape = SubResource("BoxShape3D_r2usd")
+debug_color = Color(0, 0.572549, 0.827451, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D6"]
+transform = Transform3D(33.4749, 0, 0, 0, 1.75913, 0, 0, 0, 40.0275, -0.84166, 0, 0)
+mesh = SubResource("BoxMesh_8twys")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 125.656, 2.68035, 3.55996)
+size = Vector3(20.9148, 5.43176, 0.001)
+material = SubResource("StandardMaterial3D_r2usd")
+
+[node name="SubViewport" type="SubViewport" parent="CSGBox3D2"]
+size = Vector2i(1152, 648)
+
+[node name="Camera3D" type="Camera3D" parent="CSGBox3D2/SubViewport"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 2, -6.8408)
+
+[node name="Door" parent="." instance=ExtResource("3_r2usd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31033, 0)
